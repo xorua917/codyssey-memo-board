@@ -1,20 +1,30 @@
+{% macro memo_category(name) %}
+  <span class="category" data-category="{{ name }}">{{ name }}</span>
+{% endmacro %}
+
 {% macro memo_cards(memos) %}
   <ul class="memo-grid">
     {% for memo in memos %}
       <li>
-        <article class="memo-card">
+        <a class="memo-card" href="{{ url_for('memo_detail', memo_id=memo.id) }}" aria-labelledby="memo-title-{{ memo.id }}">
           <div class="card-meta">
-            <span class="category">{{ memo.category }}</span>
+            {{ memo_category(memo.category) }}
             <time datetime="{{ memo.updated_at.isoformat() }}Z">{{ memo.updated_at.strftime('%Y.%m.%d') }}</time>
           </div>
-          <h3><a href="{{ url_for('memo_detail', memo_id=memo.id) }}">
-            <span>{{ memo.title }}</span><span class="card-arrow" aria-hidden="true">↗</span>
-          </a></h3>
-          <p>{{ memo.body | truncate(128, true, '…', 0) }}</p>
-        </article>
+          <h3 id="memo-title-{{ memo.id }}">{{ memo.title }}</h3>
+          <p class="card-preview">{{ memo.body | truncate(128, true, '…', 0) }}</p>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </a>
       </li>
     {% endfor %}
   </ul>
+{% endmacro %}
+
+{% macro empty_memos() %}
+  <div class="empty-state">
+    <p>저장한 메모가 아직 없어요.</p>
+    <a class="button button-secondary" href="{{ url_for('memo_new') }}">첫 메모 작성 <span aria-hidden="true">→</span></a>
+  </div>
 {% endmacro %}
 
 {% macro feedback(notice) %}
