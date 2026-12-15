@@ -1,0 +1,22 @@
+{% macro memo_cards(memos) %}
+  <ul class="memo-grid">
+    {% for memo in memos %}
+      <li>
+        <article class="memo-card">
+          <div class="card-meta">
+            <span class="category">{{ memo.category }}</span>
+            <time datetime="{{ memo.updated_at.isoformat() }}Z">{{ memo.updated_at.strftime('%Y.%m.%d') }}</time>
+          </div>
+          <h3><a href="{{ url_for('memo_detail', memo_id=memo.id) }}">
+            <span>{{ memo.title }}</span><span class="card-arrow" aria-hidden="true">↗</span>
+          </a></h3>
+          <p>{{ memo.body | truncate(128, true, '…', 0) }}</p>
+        </article>
+      </li>
+    {% endfor %}
+  </ul>
+{% endmacro %}
+
+{% macro feedback(notice) %}
+  {% if notice %}<p class="notice" role="status">{{ notice }}</p>{% endif %}
+{% endmacro %}
