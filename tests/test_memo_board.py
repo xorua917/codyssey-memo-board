@@ -224,17 +224,25 @@ class MemoBoardTests(unittest.TestCase):
         self.assertNotIn("둘째 메모", self.get("/").body)
 
     def test_missing_memo_returns_a_404_page(self):
-        for path in (
-            "/memos/999999999", "/memos/999999999/edit", "/memos/999999999/delete",
-            "/memos/999999999999999999999",
-        ):
+        detail = "/memos/999999999"
+        guidance = {
+            detail: "주소를 확인하거나",
+            detail + "/edit": "수정할 메모를 찾을 수 없습니다.",
+            detail + "/delete": "삭제할 메모를 찾을 수 없습니다.",
+            "/memos/999999999999999999999": "주소를 확인하거나",
+        }
+        for path, message in guidance.items():
             with self.subTest(path=path):
                 page = self.get(path)
                 self.assertEqual((page.status, page.content_type), (404, "text/html"))
                 self.assertIn("해당 메모를 찾을 수 없습니다.", page.body)
+                self.assertIn(message, page.body)
                 self.assertIn(f'href="{self.base}/memos">메모 목록으로', page.body)
-        self.assertEqual(self.post("/memos/999999999/edit", "제목", "내용").status, 404)
-        self.assertEqual(request(self.base, "/memos/999999999/delete", {}).status, 404)
+        edit = self.post(detail + "/edit", "제목", "내용")
+        remove = request(self.base, detail + "/delete", {})
+        for action, page in (("edit", edit), ("delete", remove)):
+            self.assertEqual((page.status, page.content_type), (404, "text/html"))
+            self.assertIn(guidance[f"{detail}/{action}"], page.body)
 
     def test_html_markup_in_content_is_displayed_as_text(self):
         path = self.add("<b>제목</b>", "<em>본문</em>")

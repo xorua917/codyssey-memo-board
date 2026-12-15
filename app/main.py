@@ -33,7 +33,13 @@ def create_app(database_path: Path | None = None) -> FastAPI:
 
     @app.exception_handler(MemoNotFound)
     async def memo_not_found(request: Request, error: MemoNotFound) -> Response:
-        return render(request, "memo_missing.html", page="missing", status_code=404)
+        route_name = getattr(request.scope.get("route"), "name", None)
+        guidance = "주소를 확인하거나 메모 목록에서 기록을 찾아보세요."
+        if route_name in ("memo_edit", "memo_update"):
+            guidance = "수정할 메모를 찾을 수 없습니다. 목록에서 다시 선택해 주세요."
+        elif route_name in ("memo_delete_form", "memo_delete"):
+            guidance = "삭제할 메모를 찾을 수 없습니다. 목록에서 현재 기록을 확인해 주세요."
+        return render(request, "memo_missing.html", page="missing", guidance=guidance, status_code=404)
 
     return app
 
