@@ -1,10 +1,12 @@
 # 메모 보관함
 
-오늘 배운 것과 떠오른 생각을 기록하는 작은 게시판입니다. 메모를 작성하고 제목으로 찾은 뒤, 상세 화면에서 수정하거나 삭제할 수 있습니다.
+메모를 작성하고 제목으로 찾는 개인 기록장입니다. 일상·학습·아이디어로 분류할 수 있습니다.
 
 **Python 3.10+ · FastAPI · Jinja2 · SQLAlchemy · SQLite**
 
-[빠른 시작](#빠른-시작) · [주요 기능](#주요-기능) · [보너스 과제](#보너스-과제) · [요청과 저장 흐름](#요청과-저장-흐름) · [설계 확장](#설계-확장) · [테스트](#테스트)
+<!-- codyssey:toc:start -->
+[빠른 시작](#빠른-시작) · [주요 기능](#주요-기능) · [실행 화면](#실행-화면) · [보너스 과제](#보너스-과제) · [요청과 저장 흐름](#요청과-저장-흐름) · [설계 확장](#설계-확장) · [테스트](#테스트)
+<!-- codyssey:toc:end -->
 
 ![메모 작성과 목록 탐색, 최근 메모가 보이는 홈 화면](docs/home.webp)
 
@@ -24,13 +26,16 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-**macOS / Linux**
+<details>
+<summary>macOS / Linux 실행 명령</summary>
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
+
+</details>
 
 첫 실행 때 프로젝트 루트에 `database.db`가 생성됩니다.
 
@@ -47,12 +52,23 @@ python3 -m venv .venv
 
 작성·수정 폼에서 취소하면 목록으로 돌아갑니다. 메모를 찾지 못했을 때는 조회·수정·삭제 각각의 상황을 안내하는 404 화면에서 목록으로 이동할 수 있습니다.
 
-<details>
-<summary>목록·상세·등록·수정·삭제 실행 화면</summary>
+## 실행 화면
 
-![검색창과 메모가 보이는 목록](docs/list.webp)
+![제목 검색과 분류별 메모가 보이는 목록](docs/list.webp)
+
+메모 카드를 누르면 상세가 열립니다. 화면은 시스템의 밝은·어두운 테마 설정을 따릅니다.
+
+<details>
+<summary>모바일 상세와 어두운 테마</summary>
 
 ![작성 시각과 수정·삭제 버튼이 보이는 모바일 상세](docs/detail-mobile.webp)
+
+![어두운 테마의 메모 목록과 제목 검색](docs/dark-list.webp)
+
+</details>
+
+<details>
+<summary>등록·수정·삭제 화면</summary>
 
 ![제목, 분류, 내용을 입력한 새 메모 폼](docs/create.webp)
 

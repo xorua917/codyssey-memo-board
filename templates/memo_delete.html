@@ -3,9 +3,9 @@
 {% block title %}메모 삭제 · 메모 보관함{% endblock %}
 
 {% block content %}
-  <div class="reading-width">
+  <div class="reading-width prompt-width">
     <a class="back-link" href="{{ url_for('memo_detail', memo_id=memo.id) }}"><span aria-hidden="true">←</span> 메모 상세</a>
-    <section class="sheet confirm-sheet">
+    <section class="sheet confirm-sheet delete-sheet">
       <h1>메모를 삭제할까요?</h1>
       <p class="confirm-title">「{{ memo.title }}」</p>
       <p>삭제한 메모는 복구할 수 없습니다.</p>

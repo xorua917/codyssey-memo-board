@@ -11,30 +11,43 @@
       <p>제목과 내용은 필수입니다.</p>
     </section>
     {% if errors %}
-      <p class="error-banner" role="alert">표시된 항목을 확인한 뒤 다시 저장해 주세요.</p>
+      <div class="error-banner" role="alert">
+        <p>표시된 항목을 확인한 뒤 다시 저장해 주세요.</p>
+        <ul>
+          {% for field, label in [('title', '제목'), ('category', '분류'), ('body', '내용')] %}
+            {% if errors[field] %}<li><a href="#{{ field }}">{{ label }}</a></li>{% endif %}
+          {% endfor %}
+        </ul>
+      </div>
     {% endif %}
     <form class="sheet memo-form" method="post"
           action="{{ url_for('memo_update', memo_id=memo_id) if memo_id else url_for('memo_create') }}">
-      <div class="field">
-        <label for="title">제목</label>
-        <input id="title" name="title" value="{{ draft.title }}" type="text" required maxlength="{{ title_limit }}"
-               aria-describedby="title-hint{% if errors.title %} title-error{% endif %}"{% if errors.title %} aria-invalid="true"{% endif %}>
-        <p class="field-hint" id="title-hint">{{ title_limit }}자 이내</p>
-        {% if errors.title %}<p class="field-error" id="title-error">{{ errors.title }}</p>{% endif %}
+      <div class="form-grid">
+        <div class="field">
+          <div class="field-heading">
+            <label for="title">제목</label>
+            <p class="field-hint" id="title-hint">{{ title_limit }}자 이내</p>
+          </div>
+          <input id="title" name="title" value="{{ draft.title }}" type="text" required maxlength="{{ title_limit }}"
+                 aria-describedby="title-hint{% if errors.title %} title-error{% endif %}"{% if errors.title %} aria-invalid="true"{% endif %}>
+          {% if errors.title %}<p class="field-error" id="title-error">{{ errors.title }}</p>{% endif %}
+        </div>
+        <div class="field">
+          <div class="field-heading"><label for="category">분류</label></div>
+          <select id="category" name="category"{% if errors.category %} aria-invalid="true" aria-describedby="category-error"{% endif %}>
+            {% if draft.category not in categories %}<option value="" selected disabled>분류를 선택하세요</option>{% endif %}
+            {% for category in categories %}<option value="{{ category }}"{% if category == draft.category %} selected{% endif %}>{{ category }}</option>{% endfor %}
+          </select>
+          {% if errors.category %}<p class="field-error" id="category-error">{{ errors.category }}</p>{% endif %}
+        </div>
       </div>
-      <div class="field">
-        <label for="category">분류</label>
-        <select id="category" name="category"{% if errors.category %} aria-invalid="true" aria-describedby="category-error"{% endif %}>
-          {% if draft.category not in categories %}<option value="" selected disabled>분류를 선택하세요</option>{% endif %}
-          {% for category in categories %}<option value="{{ category }}"{% if category == draft.category %} selected{% endif %}>{{ category }}</option>{% endfor %}
-        </select>
-        {% if errors.category %}<p class="field-error" id="category-error">{{ errors.category }}</p>{% endif %}
-      </div>
-      <div class="field">
-        <label for="body">내용</label>
-        <textarea id="body" name="body" rows="9" required maxlength="{{ body_limit }}" aria-describedby="body-hint{% if errors.body %} body-error{% endif %}"{% if errors.body %} aria-invalid="true"{% endif %}>
+      <div class="field body-field">
+        <div class="field-heading">
+          <label for="body">내용</label>
+          <p class="field-hint" id="body-hint">{{ '{:,}'.format(body_limit) }}자 이내</p>
+        </div>
+        <textarea id="body" name="body" rows="8" required maxlength="{{ body_limit }}" aria-describedby="body-hint{% if errors.body %} body-error{% endif %}"{% if errors.body %} aria-invalid="true"{% endif %}>
 {{ draft.body }}</textarea>
-        <p class="field-hint" id="body-hint">{{ '{:,}'.format(body_limit) }}자 이내</p>
         {% if errors.body %}<p class="field-error" id="body-error">{{ errors.body }}</p>{% endif %}
       </div>
       <div class="actions sheet-actions">

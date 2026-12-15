@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_memos.html" import feedback %}
+{% from "_memos.html" import feedback, memo_category %}
 
 {% block title %}{{ memo.title }} · 메모 보관함{% endblock %}
 
@@ -7,12 +7,14 @@
   <div class="reading-width">
     <a class="back-link" href="{{ url_for('memo_list') }}"><span aria-hidden="true">←</span> 메모 목록</a>
     {{ feedback(notice) }}
-    <article class="sheet">
+    <article class="sheet memo-sheet">
       <header class="sheet-heading">
-        <span class="category">{{ memo.category }}</span>
+        <div class="memo-kicker">
+          {{ memo_category(memo.category) }}
+          <dl class="memo-identity"><dt>메모 번호</dt><dd>{{ memo.id }}</dd></dl>
+        </div>
         <h1>{{ memo.title }}</h1>
         <dl class="memo-metadata">
-          <div><dt>메모 번호</dt><dd>{{ memo.id }}</dd></div>
           <div><dt>작성일 (UTC)</dt><dd><time datetime="{{ memo.created_at.isoformat() }}Z">{{ memo.created_at.strftime('%Y.%m.%d %H:%M:%S') }}</time></dd></div>
           <div><dt>수정일 (UTC)</dt><dd><time datetime="{{ memo.updated_at.isoformat() }}Z">{{ memo.updated_at.strftime('%Y.%m.%d %H:%M:%S') }}</time></dd></div>
         </dl>
